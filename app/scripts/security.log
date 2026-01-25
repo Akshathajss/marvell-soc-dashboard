@@ -1,0 +1,12 @@
+2026-01-25 11:43:47.369259 | 192.168.1.10 | Failed login attempt | HIGH
+2026-01-25 11:43:47.370252 | 192.168.1.10 | Failed login attempt | HIGH
+2026-01-25 11:43:47.370252 | 192.168.1.10 | Failed login attempt | HIGH
+2026-01-25 11:43:47.370252 | 192.168.1.10 | Failed login attempt | HIGH
+2026-01-25 11:43:47.371251 | 192.168.1.10 | Failed login attempt | HIGH
+2026-01-25 11:43:47.371251 | 192.168.1.10 | Failed login attempt | HIGH
+2026-01-25 11:43:47.371251 | 192.168.1.10 | Failed login attempt | HIGH
+2026-01-25 11:43:47.371251 | 10.0.0.5 | unknown file upload | CRITICAL
+2026-01-25 11:43:47.371251 | 172.16.0.2 | User login success | INFO
+2026-01-25 12:10:00.000000 | 192.168.1.20 | Ransomware detected | CRITICAL
+2026-01-25 12:12:00.000000 | 192.168.1.21 | Malware detected | HIGH
+2026-01-25 12:15:00.000000 | 192.168.1.22 | Port scan | MEDIUM

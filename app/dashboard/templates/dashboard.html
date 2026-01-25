@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SOC Threat Monitoring Dashboard</title>
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-light">
+
+<div class="container my-4">
+    <h1 class="mb-4">SOC Threat Monitoring Dashboard</h1>
+    
+    <div class="mb-3">
+    <a href="{% url 'download_csv' %}" class="btn btn-success">Download CSV</a>
+    <a href="{% url 'download_pdf' %}" class="btn btn-primary">Download PDF</a>
+    </div>
+
+    <!-- Alerts Table -->
+    <div class="card mb-4">
+        <div class="card-header bg-danger text-white">
+            Recent Alerts
+        </div>
+        <div class="card-body table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>IP</th>
+                        <th>Threat</th>
+                        <th>Severity</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="alerts-body">
+                    {% for alert in alerts %}
+                    <tr class="{% if alert.severity == 'CRITICAL' or alert.severity == 'HIGH' %}table-danger{% elif alert.severity == 'MEDIUM' %}table-warning{% else %}table-success{% endif %}">
+                        <td>{{ alert.timestamp }}</td>
+                        <td>{{ alert.source_ip }}</td>
+                        <td>{{ alert.threat_type }}</td>
+                        <td>{{ alert.severity }}</td>
+                        <td>{{ alert.status }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Threat Chart -->
+    <div class="card">
+        <div class="card-header bg-info text-white">
+            Threat Type Distribution
+        </div>
+        <div class="card-body">
+            <canvas id="threatChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+// Real-time refresh every 5 seconds
+setInterval(() => {
+    location.reload();
+}, 5000);
+
+// Chart.js for Threat Type Distribution
+const ctx = document.getElementById('threatChart').getContext('2d');
+const threatData = {
+    labels: [
+        {% for label in threat_labels %}'{{ label }}',{% endfor %}
+    ],
+    datasets: [{
+        label: 'Threat Count',
+        data: [
+            {% for count in threat_data %}{{ count }},{% endfor %}
+        ],
+        backgroundColor: ['#dc3545','#ffc107','#28a745','#0d6efd','#6c757d'],
+    }]
+};
+const threatChart = new Chart(ctx, {
+    type: 'bar',
+    data: threatData,
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false },
+            title: {
+                display: true,
+                text: 'Threat Type Distribution'
+            }
+        }
+    }
+});
+</script>
+
+
+</body>
+</html>
