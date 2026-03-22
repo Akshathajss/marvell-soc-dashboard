@@ -1,0 +1,6 @@
+2026-01-25 12:05:09.511910 | 192.168.1.10 | Failed login attempt | HIGH
+2026-01-25 12:10:15.123456 | 10.0.0.5      | Unknown file upload   | CRITICAL
+2026-01-25 12:15:30.654321 | 172.16.0.2   | User login success   | LOW
+2026-01-25 12:20:45.987654 | 192.168.1.15 | Malware detected     | CRITICAL
+2026-01-25 12:05:09.511910 | 192.168.1.10 | Failed login attempt | HIGH
+2026-01-25 12:10:15.123456 | 10.0.0.5      | Unknown file upload   | CRITICAL
